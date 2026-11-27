@@ -1428,6 +1428,7 @@ $('#minus').onclick = () => zoom(1.25);
 $('#rotate').onclick = () => {
   auto = !auto;
   $('#rotate').classList.toggle('active', auto);
+  $('#rotate').setAttribute('aria-pressed', String(auto));
 };
 if ($('#showWire')) {
   $('#showWire').onchange = e => {
@@ -1447,7 +1448,8 @@ if (immersiveButton) {
   immersiveButton.onclick = () => setImmersive(!document.body.classList.contains('immersive'));
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') setImmersive(false);
-    if (document.activeElement === $('#search')) return;
+    const active = document.activeElement;
+    if (active && (active.isContentEditable || active.closest('input, textarea, select, button, a, summary, [role="tab"], [contenteditable="true"]'))) return;
     if (e.key === '/') {
       e.preventDefault();
       $('#search').focus();
