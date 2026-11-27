@@ -261,6 +261,13 @@ function rebuildActiveQiParticles() {
 function select(id, turn = false) {
   selected = id;
   const p = data[id];
+  const bridgeLink = $('#classics-point-link');
+  if (bridgeLink) {
+    const u = new URL('https://am5780900-commits.github.io/tcm-classics-library/');
+    for (const [key,value] of Object.entries({point:p.code,name:p.name,meridian:p.meridian,region:p.region})) u.searchParams.set(key,value);
+    u.hash='bridge'; bridgeLink.href=u.href;
+    $('#classics-context').textContent=p.name+' · '+p.code+' · '+p.meridian+'：查找候选书目与研读问题。';
+  }
   for (const key of ['code', 'name', 'pinyin', 'meridian', 'location']) {
     $('#' + key).textContent = p[key];
   }
@@ -1459,4 +1466,22 @@ if (immersiveButton) {
       $('#next').click();
     }
   });
+}
+
+// Public study deep links: validate against the existing atlas catalog.
+{
+ const params=new URLSearchParams(location.search);
+ const code=(params.get('point')||'').toUpperCase();
+ const requestedRegion=params.get('region');
+ const p=data.find(x=>x.code===code);
+ if(p){
+   $('#clear').click();
+   const scopeButton=$('#scope [data-scope="'+(p.modeled?'model':'catalog')+'"]');
+   if(scopeButton)scopeButton.click();
+   select(p.id,true);
+   if(location.hash==='#atlas-detail')requestAnimationFrame(()=>$('#atlas-detail').scrollIntoView({block:'start'}));
+ }else if(requestedRegion){
+   const b=[...$('#regions').querySelectorAll('button')].find(x=>x.textContent===requestedRegion);
+   if(b){$('#clear').click();const model=$('#scope [data-scope="model"]');if(model)model.click();b.click();if(location.hash==='#atlas-library')requestAnimationFrame(()=>$('#atlas-library').scrollIntoView({block:'start'}));}
+ }
 }
