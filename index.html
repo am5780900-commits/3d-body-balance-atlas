@@ -3,18 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#050a0f">
+  <meta name="theme-color" content="#F7F4EB">
   <title>放轻松·乐自在｜3D身体调衡图谱</title>
   <link rel="stylesheet" href="./src/styles/main.css?v=20261113">
   <script type="importmap">{"imports":{"three":"./src/vendor/three.module.js"}}</script>
+<style>
+/* Brand V1.0 — light reading surfaces, original dark 3D stage */
+body {background:#F7F4EB;}
+header,.library,.detail,footer {color-scheme:light;--text:#164B40;--text-secondary:#49685F;--muted:#526b64;--cyan:#246858;--gold:#89601f;--line:#d9e2db;--panel-card:#fffdf7;color:var(--text);background:#F7F4EB;}
+header {height:82px;box-shadow:0 2px 12px #164b4010;}
+.brand {min-width:0;gap:10px;}
+.brand-logo {width:62px;height:56px;object-fit:contain;border-radius:8px;background:#f8f5eb;flex-shrink:0;}
+.brand strong {background:none;-webkit-text-fill-color:#164B40;color:#164B40;letter-spacing:1px;font-size:21px;}
+.brand-sub {display:block;color:#49685F;letter-spacing:.4px;font:12px/1.4 var(--sans);}
+.brand-motto {font-size:10px;color:#526b64;}
+.header-stats b {color:#164B40;}
+.mat-switch,.scope,.search {background:#fffdf7;border:1px solid #d9e2db;}
+.mat-switch button,.scope button {color:#49685F;}
+.mat-switch button.active,.scope button.active {background:#e0ebe4;color:#164B40;box-shadow:inset 0 0 0 1px #9cb6a9;}
+.mat-switch button[data-mat].active {color:#164B40;}
+.immersive-btn,.shichen-pill {background:#e7efeb;color:#164B40;border-color:#b5c8bb;box-shadow:none;}
+main {height:calc(100dvh - 114px);background:#d9e2db;}
+.library,.detail {background:#F7F4EB;}
+.library h1,.detail h2,.point-row b,.location,.effects-card strong {color:#164B40;text-shadow:none;}
+.library .eyebrow,.detail .eyebrow,.section-label,.effects-header .section-label {color:#49685F;}
+.library .intro,.library .channel-summary,.library .filter-label,.library .list-head,.library .list-head button,.library .library-foot,.point-row small,.detail .muted,.route-info,.shichen-detail,.pinyin,.channel-total,.mini-badge,.neighbor-nav,.effects-card p,.effects-card small,.examples-label,.note,.note strong,.note a {color:#526b64;}
+.library .search input,.library .search input::placeholder {color:#49685F;}
+.meridian-pills button,.chips button,.point-row,.nearby button,.neighbor-nav button,.effect-controls button,#effectExamples button {background:#fffdf7;border-color:#d9e2db;color:#164B40;}
+.meridian-pills button.active,.chips button.active,.point-row.active,.nearby button.active {background:#e0ebe4;border-color:#8da99b;box-shadow:none;color:#164B40;}
+.point-row>span:last-child,.meta-tag,.element-badge,.meridian,.model-status,.effect-controls,.nearby small {color:#49685F;}
+.detail-header-card,.effects-card,.info-card {background:#fffdf7;border-color:#d9e2db;box-shadow:none;}
+.detail .focus {background:#49685F;color:white;border-color:#49685F;}
+.detail .effect-disclaimer {color:#526b64!important;border-color:#d9e2db;}
+footer {height:auto;min-height:32px;flex-wrap:wrap;gap:4px;padding:8px 14px;}
+.marker-legend {pointer-events:auto;display:block;max-width:180px;}
+.marker-legend summary {cursor:pointer;color:#e0f1ef;list-style:none;min-height:24px;display:flex;align-items:center;}
+.marker-legend summary::before {content:'＋';margin-right:5px;}
+.marker-legend[open] summary::before {content:'−';}
+.marker-legend:not([open]) > :not(summary) {display:none;}
+.marker-legend[open] > span {display:block;margin:4px 0;}
+@media(max-width:900px){
+ header {height:auto;padding:10px 12px;gap:8px;}
+ .brand {width:100%;}
+ .brand-logo {width:54px;height:48px;}
+ .brand strong {font-size:20px;}
+ .brand-sub {display:block;}
+ .edition {width:100%;min-width:0;gap:5px;justify-content:space-between;}
+ .mat-switch {flex:1;min-width:0;justify-content:space-between;}
+ .mat-switch button {padding:6px 4px;font-size:10px;}
+ .immersive-btn {padding:6px 7px;font-size:10px;}
+ main {height:auto;}
+ .stage {height:74dvh;min-height:520px;}
+ .stage-hud-top {flex-wrap:wrap;gap:4px;left:10px;right:10px;}
+ .view-switch {max-width:100%;flex-wrap:wrap;}
+ .view-switch button {padding:5px 7px;}
+ .stage-top {top:88px;left:10px;right:10px;flex-wrap:wrap;gap:4px;}
+ .stage-watermark,.stage-axis {display:none;}
+ .marker-legend {left:12px;bottom:104px;padding:5px 8px;}
+ .stage-title {display:none;}
+ .bottom-tools {max-width:calc(100% - 16px);gap:5px;padding:7px 8px;flex-wrap:wrap;white-space:normal;}
+ .bottom-tools label {font-size:10px;}
+ .zoom {right:12px;bottom:100px;}
+ footer span:nth-child(2) {display:block;}
+}
+</style>
 </head>
 <body>
   <header>
     <a class="brand" href="./">
-      <span class="seal" aria-hidden="true">穴</span>
+      <img class="brand-logo" alt="放轻松·乐自在生命树" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABELDA8MChEPDg8TEhEUGSobGRcXGTMkJh4qPDU/Pjs1OjlDS2BRQ0daSDk6U3FUWmNma2xrQFB2fnRofWBpa2f/2wBDARITExkWGTEbGzFnRTpFZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2f/wAARCAA9AEgDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAQCAwUGAf/EADAQAAIBAwMCBAQGAwEAAAAAAAECAwAEEQUSITFBE1FhcQYiI7EUMkKBwdEzUpGh/8QAFwEBAQEBAAAAAAAAAAAAAAAAAgEAA//EABwRAAIDAQEBAQAAAAAAAAAAAAABAhEhQVESYf/aAAwDAQACEQMRAD8A7eiioSTRxY8SRVz0yaF0InUJZPCiZwNxHQeZpS8mLXMMasShRpAqn/IR+nP75qEcsju6GMKQhkVlBAOD0I+1By4ipekHuX8ZkaWbcvDGMAKp6455NMWl3lo4ppUdpQXiZRjeo/ml40N9ZRXESplvmRnOMH186sa1S3isIgdzROArHqeOaKtaV7hocUUkJo7edgzmRx+lFyanBqVtPOIAzRzEZEcilSR6Z604ysjVDVFFFIIDrWTp8rz2s9w6fXErK24cqB0HtTd3emGaO3hiM1xJyFzgKPNj2FLKBc3BMWoQi4XO5IWyP3GaExRekklXw3kmgO0EeGu3BZsckDsKoml1pkcxWVuEZeFMh3/1V8EcqX6CfLNtJ3E5DHtilBJBJE1w7HxACTJvwVYZ+XrxzxiucZNcFKN9IxXMH4GOA3QtZbVdro3f28z/AHV1o82peG0ZZIkLZkb1PQeuKT12xN1Fb3DskTMitNlQHOPI/vWyz/hgkMQ2RrhVAGarS6SLZJzFawmG3aNZtuVUnLH1x1NZd9DNLFKrvI2xSyO/VXGNpU47+XlWb8VXkllrml6h4f00BUnHXnDD/hrobuWCNsqY9ygMC5JC56cetKSxOJItO0x2MsYkL8OVG7370Ujaak0k6QzhMyAmKSPO18dRz0PpRXRaEXuIQ2o3sUkjRNdQhY5M4wO4B7Und6W1vb5gWNZY5EaAKAhXnkEjqMefWt+4torqPZMgZftVA0+KK1ljtwUZ0IDE5wSKDjKxWqKLu/gmGIo5pyjZDwrkA+9LWN5p8r5mthHLHxuZOvv6+9VacLyCO2tUgmikj2q/HyAA/Mc981pazp6X9o35hInzoVOCSO1SnrNeI5zUL59U1xCsTCCMYjLnarc8nPetFtdm1GbwdKtw7I2HZ+3t2A9ayLzWxdyLZmBYm3/UeSTgELxjsK6X4dsYrPTEaMDdP9RmHfPT9sVkm3YfxCU+j3Vxb+Fqd7HLCx5iCgHHbB869EdvdO0Uy/hp40WJ45CdrKPykEGmr1ZJbmWJkUg4K7+jLjpnHHNWWtuJLj6g8RI4hGWYcMw71vp3SF8rov4AlvrKKB94gkM0jgccjGBRWuiJGMIoUegopq0tDl4SoopWSWV5jFEyIR+pl3fyKphqktY1GLTbCSWVgGIwi5wWNRk026l/Pqlwo8o0Vf4pOX4VtZ5PEnuLqZ/9ncE/aqFt8RyhtzqEM174ufDOXQdCQP6+1dn8O3q3mkQ44dF2svtxVCfC1nGjpHNcor/mCuAG9+KjF8KW0BBgu7uIjpscDH/lBRaZU34bZAPBAPvXvQcVnR6VdxHKavcn0kVW/ipm4ntpFSZ0m3cZCbD9zTNfo9RRRUKf/9k=">
       <div class="brand-text">
         <strong>放轻松·乐自在</strong>
-        <span class="brand-sub">3D身体调衡图谱 · BODY BALANCE ATLAS</span>
+        <span class="brand-sub">3D身体调衡图谱 · V1.0</span>
+        <span class="brand-motto">看见身体 · 读懂身体 · 善待身体</span>
       </div>
     </a>
 
@@ -90,7 +151,7 @@
       <div class="stage-top">
         <div class="stage-badge">
           <span class="live-dot"></span>
-          <span>三维身体 · 经络学习示意</span>
+          <span>三维身体 · 学习示意</span>
         </div>
         <span id="activeFilterBadge" class="filter-pill" hidden></span>
         <span id="stageCount" class="hint"></span>
@@ -127,14 +188,14 @@
         </div>
       </div>
 
-      <div class="marker-legend" aria-label="穴位标记图例">
-        <div class="legend-title">图例说明</div>
+      <details class="marker-legend" aria-label="穴位标记图例">
+        <summary class="legend-title">图例说明</summary>
         <span><i class="legend-key"></i>重点研习穴 (25)</span>
         <span><i class="legend-normal"></i>经脉三维穴位</span>
         <span><i class="legend-needle"></i>选中穴位光针</span>
         <span><i class="legend-flow"></i>经气与主治流光</span>
         <small>学习示意坐标，不可用于临床诊疗</small>
-      </div>
+      </details>
 
       <div class="stage-title" aria-hidden="true">
         <span>ORBIT · ZOOM · INSPECT</span>
@@ -241,7 +302,7 @@
 
       <div class="note">
         <strong>关于身体调衡图谱（基于开源《观穴》）</strong>
-        <p>完整目录收录十四经 361 穴，另选录印堂、太阳 2 个奇穴。三维坐标与体表连线均为教学示意，不可用于临床针刺定位或疾病诊疗。</p>
+        <p>子午流注与传统主治为传统文化知识，不代表现代医学证实的生理机制或疗效。完整目录收录十四经 361 穴，另选录印堂、太阳 2 个奇穴。三维坐标与体表连线均为教学示意，不可用于临床针刺定位或疾病诊疗。</p>
         <a href="https://en.wikipedia.org/wiki/List_of_acupuncture_points" target="_blank" rel="noreferrer">穴位名称参考（维基百科） ↗</a>
       </div>
     </aside>
