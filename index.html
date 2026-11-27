@@ -66,6 +66,27 @@ footer {height:auto;min-height:32px;flex-wrap:wrap;gap:4px;padding:8px 14px;}
  .zoom {right:12px;bottom:100px;}
  footer span:nth-child(2) {display:block;}
 }
+/* Mobile refinement: keep all six view controls inside the viewport. */
+@media(max-width:900px){
+ .stage-hud-top {left:12px;right:12px;top:12px;transform:none;width:auto;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:5px;}
+ .view-switch {width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;box-shadow:none;}
+ .view-switch button {min-width:0;padding:7px 2px;white-space:nowrap;font-size:11px;}
+ .side-choice {padding:4px 8px;}
+ .stage-top {top:94px;left:12px;right:12px;}
+ .stage-badge,.hint {font-size:9px;padding:3px 6px;}
+ .bottom-tools {left:12px;right:12px;bottom:14px;transform:none;width:auto;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:7px 5px;}
+ .bottom-tools label {justify-content:center;gap:2px;white-space:nowrap;font-size:10px;}
+ .bottom-tools input {margin:0;}
+ .bottom-tools .tool-sep {display:none;}
+ .bottom-tools button {padding:5px 2px;font-size:10px;white-space:nowrap;}
+ .marker-legend,.zoom {bottom:68px;}
+ .stage-title {display:none;}
+}
+@media(max-width:350px){
+ .bottom-tools {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .marker-legend,.zoom {bottom:98px;}
+}
+
 </style>
 </head>
 <body>
