@@ -87,6 +87,32 @@ footer {height:auto;min-height:32px;flex-wrap:wrap;gap:4px;padding:8px 14px;}
  .marker-legend,.zoom {bottom:98px;}
 }
 
+/* V1.0.3 — brand service hub */
+.atlas-nav,.wellness-hub {color-scheme:light;color:#164B40;background:#F7F4EB;}
+.atlas-nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px max(12px,calc((100% - 1100px)/2));border-bottom:1px solid #d9e2db;}
+.atlas-nav a {display:grid;place-items:center;min-height:44px;padding:6px 2px;text-align:center;color:#164B40;background:#fffdf7;border:1px solid #d9e2db;border-radius:9px;font-size:13px;}
+.atlas-nav a:last-child {background:#49685F;color:white;border-color:#49685F;}
+.atlas-nav a:hover,.hub-link:hover {color:#164B40;background:#e7efeb;}
+.wellness-hub {padding:32px 16px 36px;}
+.hub-inner {max-width:1100px;margin:auto;display:grid;gap:16px;}
+.hub-intro {padding:24px 20px;background:#e7efeb;border:1px solid #d1dfd6;border-radius:18px;}
+.hub-kicker {font:11px/1.5 var(--sans);letter-spacing:2px;color:#49685F;}
+.wellness-hub h2 {font:600 clamp(24px,4vw,32px)/1.35 var(--serif);letter-spacing:1px;color:#164B40;text-shadow:none;margin:8px 0;}
+.wellness-hub h3 {font-size:18px;color:#164B40;margin:0 0 8px;}
+.wellness-hub p {font-size:14px;line-height:1.8;color:#49685F;margin:6px 0;}
+.hub-card {background:#fffdf7;border:1px solid #d9e2db;border-radius:16px;padding:20px;scroll-margin-top:12px;}
+.hub-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px;}
+.hub-region {background:#f2f5ef;border:1px solid #d9e2db;border-radius:10px;padding:12px;}
+.hub-region summary {font-size:15px;font-weight:600;cursor:pointer;min-height:32px;}
+.hub-region p {font-size:13px;}
+.hub-link {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid #b5c8bb;border-radius:9px;color:#164B40;background:#e7efeb;margin-top:10px;font-size:14px;}
+.hub-status {display:inline-block;background:#f3ead5;color:#77551d;border-radius:20px;padding:4px 10px;font-size:12px;}
+.hub-note {border-left:3px solid #c5a15b;padding-left:12px;}
+.hub-booking {display:grid;gap:8px;}
+.hub-booking .hub-link {justify-self:start;}
+.immersive .atlas-nav,.immersive .wellness-hub {display:none;}
+@media(max-width:600px){.wellness-hub{padding:20px 12px 28px}.hub-card,.hub-intro{padding:16px}.hub-grid{grid-template-columns:1fr}.atlas-nav a{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -95,7 +121,7 @@ footer {height:auto;min-height:32px;flex-wrap:wrap;gap:4px;padding:8px 14px;}
       <img class="brand-logo" alt="放轻松·乐自在生命树" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABELDA8MChEPDg8TEhEUGSobGRcXGTMkJh4qPDU/Pjs1OjlDS2BRQ0daSDk6U3FUWmNma2xrQFB2fnRofWBpa2f/2wBDARITExkWGTEbGzFnRTpFZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2f/wAARCAA9AEgDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAAQCAwUGAf/EADAQAAIBAwMCBAQGAwEAAAAAAAECAwAEEQUSITFBE1FhcQYiI7EUMkKBwdEzUpGh/8QAFwEBAQEBAAAAAAAAAAAAAAAAAgEAA//EABwRAAIDAQEBAQAAAAAAAAAAAAABAhEhQVESYf/aAAwDAQACEQMRAD8A7eiioSTRxY8SRVz0yaF0InUJZPCiZwNxHQeZpS8mLXMMasShRpAqn/IR+nP75qEcsju6GMKQhkVlBAOD0I+1By4ipekHuX8ZkaWbcvDGMAKp6455NMWl3lo4ppUdpQXiZRjeo/ml40N9ZRXESplvmRnOMH186sa1S3isIgdzROArHqeOaKtaV7hocUUkJo7edgzmRx+lFyanBqVtPOIAzRzEZEcilSR6Z604ysjVDVFFFIIDrWTp8rz2s9w6fXErK24cqB0HtTd3emGaO3hiM1xJyFzgKPNj2FLKBc3BMWoQi4XO5IWyP3GaExRekklXw3kmgO0EeGu3BZsckDsKoml1pkcxWVuEZeFMh3/1V8EcqX6CfLNtJ3E5DHtilBJBJE1w7HxACTJvwVYZ+XrxzxiucZNcFKN9IxXMH4GOA3QtZbVdro3f28z/AHV1o82peG0ZZIkLZkb1PQeuKT12xN1Fb3DskTMitNlQHOPI/vWyz/hgkMQ2RrhVAGarS6SLZJzFawmG3aNZtuVUnLH1x1NZd9DNLFKrvI2xSyO/VXGNpU47+XlWb8VXkllrml6h4f00BUnHXnDD/hrobuWCNsqY9ygMC5JC56cetKSxOJItO0x2MsYkL8OVG7370Ujaak0k6QzhMyAmKSPO18dRz0PpRXRaEXuIQ2o3sUkjRNdQhY5M4wO4B7Und6W1vb5gWNZY5EaAKAhXnkEjqMefWt+4torqPZMgZftVA0+KK1ljtwUZ0IDE5wSKDjKxWqKLu/gmGIo5pyjZDwrkA+9LWN5p8r5mthHLHxuZOvv6+9VacLyCO2tUgmikj2q/HyAA/Mc981pazp6X9o35hInzoVOCSO1SnrNeI5zUL59U1xCsTCCMYjLnarc8nPetFtdm1GbwdKtw7I2HZ+3t2A9ayLzWxdyLZmBYm3/UeSTgELxjsK6X4dsYrPTEaMDdP9RmHfPT9sVkm3YfxCU+j3Vxb+Fqd7HLCx5iCgHHbB869EdvdO0Uy/hp40WJ45CdrKPykEGmr1ZJbmWJkUg4K7+jLjpnHHNWWtuJLj6g8RI4hGWYcMw71vp3SF8rov4AlvrKKB94gkM0jgccjGBRWuiJGMIoUegopq0tDl4SoopWSWV5jFEyIR+pl3fyKphqktY1GLTbCSWVgGIwi5wWNRk026l/Pqlwo8o0Vf4pOX4VtZ5PEnuLqZ/9ncE/aqFt8RyhtzqEM174ufDOXQdCQP6+1dn8O3q3mkQ44dF2svtxVCfC1nGjpHNcor/mCuAG9+KjF8KW0BBgu7uIjpscDH/lBRaZU34bZAPBAPvXvQcVnR6VdxHKavcn0kVW/ipm4ntpFSZ0m3cZCbD9zTNfo9RRRUKf/9k=">
       <div class="brand-text">
         <strong>放轻松·乐自在</strong>
-        <span class="brand-sub">3D身体调衡图谱 · V1.0</span>
+        <span class="brand-sub">3D身体调衡图谱 · V1.0.3</span>
         <span class="brand-motto">看见身体 · 读懂身体 · 善待身体</span>
       </div>
     </a>
@@ -123,6 +149,9 @@ footer {height:auto;min-height:32px;flex-wrap:wrap;gap:4px;padding:8px 14px;}
       <button id="immersive" class="immersive-btn" aria-pressed="false">⛶ 沉浸探索</button>
     </div>
   </header>
+<nav class="atlas-nav" aria-label="身体调衡图谱导航">
+<a href="#atlas-stage">认识身体</a><a href="#body-observation">身体观察</a><a href="#seasonal-care">顺时养护</a><a href="#booking-service">预约调衡</a>
+</nav>
 
   <main>
     <!-- 左侧：经脉检索与穴位名录 -->
@@ -168,7 +197,7 @@ footer {height:auto;min-height:32px;flex-wrap:wrap;gap:4px;padding:8px 14px;}
     </aside>
 
     <!-- 中央：3D 人体经络交互舞台 -->
-    <section class="stage" aria-label="可交互三维人体">
+    <section id="atlas-stage" class="stage" aria-label="可交互三维人体">
       <div class="stage-top">
         <div class="stage-badge">
           <span class="live-dot"></span>
@@ -328,6 +357,20 @@ footer {height:auto;min-height:32px;flex-wrap:wrap;gap:4px;padding:8px 14px;}
       </div>
     </aside>
   </main>
+<section class="wellness-hub" aria-label="放轻松·乐自在健康生活服务">
+<div class="hub-inner">
+<div class="hub-intro"><div class="hub-kicker">BODY BALANCE · 身体调衡</div><h2>从认识身体，到善待身体</h2><p>看见身体 · 读懂身体 · 善待身体</p><p>通过日常观察、规律生活与有节奏的身体调衡，逐步建立适合自己的健康生活方式。</p><a class="hub-link" href="#atlas-stage">返回三维图谱 ↑</a></div>
+<section class="hub-card" id="body-observation"><div class="hub-kicker">01 · BODY OBSERVATION</div><h3>身体观察</h3><p>选择一个部位，了解日常可以留意的身体感受。无需评分或上传资料。</p><div class="hub-grid">
+<details class="hub-region"><summary>头颈</summary><p>留意久坐、阅读或使用手机后的颈部舒适度，以及自然转头时的活动感受。不强行拉伸。</p></details>
+<details class="hub-region"><summary>肩背</summary><p>留意抬手、穿衣及久坐后肩背的舒适度，适时改变姿势、休息和轻柔活动。</p></details>
+<details class="hub-region"><summary>腰腹</summary><p>留意坐起、站立和步行时的舒适度，以及呼吸是否自然。不要以按压疼痛程度判断疾病。</p></details>
+<details class="hub-region"><summary>髋膝</summary><p>留意上下楼、起坐与步行的稳定感，在舒适范围内活动，不勉强负重。</p></details>
+<details class="hub-region"><summary>足踝</summary><p>留意站立、行走时的舒适度与鞋子的合脚程度，选择安全环境进行日常活动。</p></details>
+</div><p class="hub-note">这些提示仅用于日常自我观察，不是体态诊断或健康评估。持续、加重或突发明显不适应及时就医。</p></section>
+<section class="hub-card" id="body-balance"><div class="hub-kicker">02 · BODY BALANCE</div><h3>放轻松徒手整调</h3><p>以人的实际感受和日常活动需求为出发点，通过沟通、舒适范围内的徒手服务及日常生活建议，支持身体觉察与放松。</p><div class="hub-grid"><div class="hub-region"><strong>身体整调</strong><p>关注日常肩颈、背部与全身舒适体验。</p></div><div class="hub-region"><strong>面部养护</strong><p>关注面部放松与日常养护体验。</p></div><div class="hub-region"><strong>家庭健康陪伴</strong><p>关注不同年龄阶段的生活习惯与身体观察。</p></div></div><p class="hub-note">服务不诊断、不承诺疗效、不替代医疗；具体是否适合接受徒手服务需先沟通，必要时由医疗专业人员评估。</p><a class="hub-link" href="#booking-service">了解预约方式 ↓</a></section>
+<section class="hub-card" id="seasonal-care"><div class="hub-kicker">03 · SEASONAL LIVING</div><h3>顺时养护</h3><p>顺着节气养身体，自由自在。</p><div class="hub-grid"><div class="hub-region"><strong>起居有时</strong><p>保持相对规律的作息，留意休息与精力。</p></div><div class="hub-region"><strong>饮食有度</strong><p>规律进餐，适量饮水，饮食多样。</p></div><div class="hub-region"><strong>动静相宜</strong><p>根据天气、个人能力与身体感受安排活动。</p></div></div><p>二十四节气专题将在后续版本逐步开放；当前为日常养护理念入口。</p></section>
+<section class="hub-card hub-booking" id="booking-service"><div class="hub-kicker">04 · APPOINTMENT</div><h3>预约调衡</h3><span class="hub-status">线上预约尚未开放</span><p>服务地点：厦门 · 五缘湾 · 新景国际外滩</p><p>首次体验建议先沟通服务需求、适宜性、时间及费用，再确认预约。正式预约系统开放后将在此接入。</p><p class="hub-note">本页不会收集姓名、电话、健康信息或支付款项，也不会生成预约订单。已建立联系的朋友可通过原有沟通渠道咨询。</p><a class="hub-link" href="#body-balance">查看服务介绍 ↑</a></section>
+</div></section>
 
   <footer>
     <span>放轻松·乐自在 · 基于 aicuc / GuanXue（MIT）</span>
